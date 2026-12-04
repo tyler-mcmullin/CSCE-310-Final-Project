@@ -9,7 +9,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 
-/** JSON request and response helpers. */
+// general JSON and response helpers
 final class Http {
     private static final Gson GSON = new Gson();
     private static final int MAX_BODY_BYTES = 64 * 1024;

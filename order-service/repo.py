@@ -1,8 +1,4 @@
-"""Reads orders from MySQL and shapes them as JSON.
-
-Customer name and email are joined from the users table, so bills and the manager's list show who ordered.
-SQL text here is built only from fixed fragments. Every value is passed as a bound parameter.
-"""
+"""Reads orders from MySQL and shapes them as JSON."""
 
 ORDER_SELECT = (
     "SELECT o.id, o.user_id, o.total, o.status, o.created_at, u.username, u.email "

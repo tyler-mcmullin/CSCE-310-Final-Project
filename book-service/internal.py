@@ -13,7 +13,7 @@ MAX_QUANTITY = 100
 
 
 def parse_items():
-    """Returns {ObjectId: quantity}, merging repeated books."""
+    """Returns {ObjectId: quantity}."""
     items = json_body().get("items")
     if not isinstance(items, list) or not items or len(items) > MAX_ITEMS:
         raise ApiError(400, f"items must be a list of 1 to {MAX_ITEMS} entries")
@@ -37,7 +37,7 @@ def put_back(reserved):
 @bp.post("/stock/reserve")
 @require_internal_key
 def reserve_stock():
-    """Takes stock for every item, or for none. Returns the authoritative title, author and price of each book."""
+    """Takes stock for every item, or for none. Returns the title, author and price of each book."""
     wanted = parse_items()
     reserved = {}
     result = []
@@ -64,7 +64,7 @@ def reserve_stock():
 @bp.post("/stock/release")
 @require_internal_key
 def release_stock():
-    """Undoes a reservation, for when the order could not be saved."""
+    """Undoes a reservation if the order could not be saved."""
     wanted = parse_items()
     put_back(wanted)
     return jsonify(released=len(wanted))

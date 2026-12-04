@@ -6,7 +6,7 @@ import com.zaxxer.hikari.HikariDataSource;
 import java.sql.Connection;
 import java.sql.SQLException;
 
-/** MySQL connection pool. */
+// Creates MySQL connection pool
 public final class Db {
     private final HikariDataSource dataSource;
 

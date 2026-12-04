@@ -4,7 +4,7 @@ import com.sun.net.httpserver.HttpExchange;
 
 import java.util.Map;
 
-/** POST /logout: ends the caller's session, which revokes their token. */
+// POST /logout: ends the caller's session and revokes token
 final class LogoutHandler extends ApiHandler {
     private final Auth auth;
     private final SessionDao sessions;

@@ -8,7 +8,7 @@ import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Settings from environment variables, falling back to the project's .env file. */
+// Loads .env variables
 public final class Config {
     private final Map<String, String> fileValues;
 

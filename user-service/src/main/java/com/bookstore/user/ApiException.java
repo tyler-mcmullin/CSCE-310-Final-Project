@@ -1,6 +1,6 @@
 package com.bookstore.user;
 
-/** An error that should be reported to the client with a specific HTTP status. */
+// Packages errors to return
 public final class ApiException extends RuntimeException {
     private final int status;
 

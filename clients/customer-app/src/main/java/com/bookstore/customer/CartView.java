@@ -113,7 +113,7 @@ final class CartView extends BorderPane {
                     setGraphic(null);
                     return;
                 }
-                // A fresh factory per update avoids stacking listeners on this reused cell.
+
                 int max = Math.max(1, line.book().stock());
                 SpinnerValueFactory.IntegerSpinnerValueFactory factory =
                         new SpinnerValueFactory.IntegerSpinnerValueFactory(1, max, line.quantity().get());

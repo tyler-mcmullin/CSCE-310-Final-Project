@@ -20,7 +20,7 @@ MAX_LIMIT = 200
 
 
 def _visible_order(cur, order_id):
-    """The order, if the caller may see it. Customers only see their own, and get 404 for anyone else's."""
+    """The order but only if the caller can see it."""
     order = fetch_order(cur, order_id)
     if order is None or (g.user["role"] == "customer" and order["userId"] != g.user["userId"]):
         raise ApiError(404, "Order not found")
@@ -32,7 +32,7 @@ def _visible_order(cur, order_id):
 def create_order():
     wanted = parse_order_items(json_body())
 
-    # Takes the stock and returns each book's real title, author and price.
+    # Takes the stock and returns each book's title, author and price.
     reserved = book_client.reserve(wanted)
     lines = [(item, Decimal(str(item["price"])).quantize(CENT)) for item in reserved]
     total = sum((price * item["quantity"] for item, price in lines), Decimal("0.00"))
@@ -43,7 +43,6 @@ def create_order():
         book_client.release(reserved)
         raise
 
-    # The order now exists, so nothing below may release stock.
     with db.connection() as conn:
         cur = conn.cursor(dictionary=True)
         order = fetch_order(cur, order_id)
@@ -54,7 +53,7 @@ def create_order():
 
 
 def _insert_order(user_id, lines, total):
-    """Saves the order and its items in one transaction. Returns the new order id."""
+    """Saves the order and its items then returns the new order id."""
     with db.connection() as conn:
         cur = conn.cursor()
         conn.start_transaction()
@@ -76,7 +75,7 @@ def _insert_order(user_id, lines, total):
 @bp.get("/orders")
 @require_auth("customer")
 def my_orders():
-    """The caller's own order history, newest first."""
+    """The caller's order history."""
     limit = max(1, min(request.args.get("limit", 50, type=int), MAX_LIMIT))
     with db.connection() as conn:
         cur = conn.cursor(dictionary=True)
@@ -95,7 +94,7 @@ def get_order(order_id):
 @bp.get("/orders/<int:order_id>/bill")
 @require_auth()
 def get_bill(order_id):
-    """The bill as a printable HTML page, rendered from the current order data."""
+    """The bill as a printable HTML page."""
     with db.connection() as conn:
         order = _visible_order(conn.cursor(dictionary=True), order_id)
     return Response(bills.render_bill(order), mimetype="text/html")

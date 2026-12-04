@@ -4,7 +4,7 @@ from werkzeug.exceptions import HTTPException
 
 
 class ApiError(Exception):
-    """An error that is reported to the client with a specific HTTP status."""
+    """An error with a specific status code"""
 
     def __init__(self, status, message):
         super().__init__(message)

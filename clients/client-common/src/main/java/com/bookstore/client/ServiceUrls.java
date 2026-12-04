@@ -8,7 +8,7 @@ import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Base URLs of the three backend services, read from environment variables or the project's .env file. */
+/** Base URLs of the three backend services from environment variables */
 public record ServiceUrls(String user, String book, String order) {
 
     public static ServiceUrls load() {
@@ -34,7 +34,7 @@ public record ServiceUrls(String user, String book, String order) {
         return (value == null || value.isEmpty()) ? defaultValue : value;
     }
 
-    /** Looks for .env in the working directory and up to four parent directories. */
+    /** Looks for .env in the working directory */
     private static Map<String, String> readEnvFile() {
         Map<String, String> values = new HashMap<>();
         Path dir = Path.of("").toAbsolutePath();

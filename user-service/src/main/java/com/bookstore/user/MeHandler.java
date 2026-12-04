@@ -5,7 +5,7 @@ import com.sun.net.httpserver.HttpExchange;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** GET /me: the caller's own profile. */
+// GET /me: get callers profile
 final class MeHandler extends ApiHandler {
     private final Auth auth;
 

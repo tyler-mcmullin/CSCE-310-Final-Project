@@ -6,7 +6,7 @@ from flask import g, request
 import config
 from errors import ApiError
 
-# A shared session reuses the connection to the user service between requests.
+# shared session reuses the connection to the user service between requests.
 _session = requests.Session()
 
 
@@ -18,7 +18,6 @@ def _bearer_token():
 
 
 def _validate(token):
-    """Asks the user service who the token belongs to. Not cached, so logout takes effect immediately."""
     try:
         resp = _session.get(
             config.USER_SERVICE_URL + "/validate",
@@ -35,7 +34,7 @@ def _validate(token):
 
 
 def require_auth(*roles):
-    """Requires a valid token. If roles are given, the caller must have one of them."""
+    """Requires a valid token and route specified role"""
 
     def decorator(fn):
         @wraps(fn)

@@ -5,7 +5,7 @@ import com.sun.net.httpserver.HttpExchange;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** GET /validate: lets the other services check a token and learn who it belongs to. */
+// GET /validate: endpoint that lets the other services check tokens
 final class ValidateHandler extends ApiHandler {
     private final Auth auth;
 

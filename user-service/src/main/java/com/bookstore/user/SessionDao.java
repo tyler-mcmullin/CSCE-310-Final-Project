@@ -5,8 +5,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Optional;
-
-/** Active logins. A token is only valid while its session row exists and has not expired. */
 public final class SessionDao {
     private final Db db;
 

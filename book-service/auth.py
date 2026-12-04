@@ -19,7 +19,7 @@ def _bearer_token():
 
 
 def _validate(token):
-    """Asks the user service who the token belongs to. Not cached, so logout takes effect immediately."""
+    """Asks the user service who the token belongs to."""
     try:
         resp = _session.get(
             config.USER_SERVICE_URL + "/validate",
@@ -36,7 +36,7 @@ def _validate(token):
 
 
 def require_auth(*roles):
-    """Requires a valid token. If roles are given, the caller must have one of them."""
+    """Requires a valid token and specified role."""
 
     def decorator(fn):
         @wraps(fn)

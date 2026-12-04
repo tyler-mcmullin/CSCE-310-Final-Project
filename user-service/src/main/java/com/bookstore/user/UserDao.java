@@ -11,7 +11,7 @@ import java.util.Optional;
 public final class UserDao {
     static final String COLUMNS = "u.id, u.username, u.email, u.password_hash, u.role, u.created_at";
 
-    /** Thrown when the username or email is already taken. */
+    // Throws if unique constraint violated
     public static final class DuplicateException extends Exception {
         DuplicateException(String message) {
             super(message);

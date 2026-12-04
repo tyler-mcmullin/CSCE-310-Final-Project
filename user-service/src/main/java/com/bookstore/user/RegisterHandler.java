@@ -4,7 +4,7 @@ import com.sun.net.httpserver.HttpExchange;
 
 import java.util.Map;
 
-/** POST /register: creates a customer account. */
+// POST /register: creates a customer account
 final class RegisterHandler extends ApiHandler {
     record Request(String username, String email, String password) {
     }

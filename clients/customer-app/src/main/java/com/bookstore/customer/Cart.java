@@ -10,7 +10,7 @@ import javafx.collections.ObservableList;
 import java.math.BigDecimal;
 import java.util.List;
 
-/** The books the customer has chosen but not yet ordered. Lives only in this app. */
+// The books the customer has chosen but not yet ordered
 final class Cart {
     static final class Line {
         private final Models.Book book;
@@ -34,7 +34,6 @@ final class Cart {
         }
     }
 
-    // The extractor makes the list fire a change when a quantity changes, so totals stay current.
     private final ObservableList<Line> lines =
             FXCollections.observableArrayList(line -> new Observable[]{line.quantity()});
 
@@ -42,7 +41,7 @@ final class Cart {
         return lines;
     }
 
-    /** Adds copies of a book, never going above what is in stock. Returns how many were actually added. */
+    // Adds copies of a book and prevents quantity from going over stock
     int add(Models.Book book, int quantity) {
         for (Line line : lines) {
             if (line.book().id().equals(book.id())) {

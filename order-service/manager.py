@@ -16,7 +16,6 @@ MAX_LIMIT = 500
 
 
 def _date_param(name, end_of_day=False):
-    """A YYYY-MM-DD query parameter as a datetime. An end date is inclusive, so it becomes the start of the next day."""
     raw = request.args.get(name)
     if not raw:
         return None
@@ -28,7 +27,7 @@ def _date_param(name, end_of_day=False):
 
 
 def _filters():
-    """Builds a WHERE clause from ?from=, ?to= (inclusive, UTC dates) and ?status=."""
+    """Builds a WHERE clause from ?from=, ?to=, and ?status=."""
     clauses, params = [], []
     start = _date_param("from")
     end = _date_param("to", end_of_day=True)
@@ -50,7 +49,7 @@ def _filters():
 @bp.get("/orders")
 @require_auth("manager")
 def list_orders():
-    """All orders, newest first. Optional filters: from, to, status, limit."""
+    """All orders with the newest first. Optional filters: from, to, status, limit."""
     where, params = _filters()
     limit = max(1, min(request.args.get("limit", 100, type=int), MAX_LIMIT))
     with db.connection() as conn:

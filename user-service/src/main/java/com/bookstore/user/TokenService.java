@@ -9,8 +9,6 @@ import com.auth0.jwt.interfaces.DecodedJWT;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Optional;
-
-/** Issues and verifies HS256 JWTs. The secret is shared with the other services. */
 public final class TokenService {
     public record Claims(int userId, String role, String jti) {
     }

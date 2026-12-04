@@ -6,7 +6,7 @@ import com.sun.net.httpserver.HttpHandler;
 import java.io.IOException;
 import java.util.Map;
 
-/** Base handler: enforces the HTTP method and turns exceptions into JSON error responses. */
+// Enforces HTTP and turns exceptions into JSON errors
 abstract class ApiHandler implements HttpHandler {
     private final String method;
 

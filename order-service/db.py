@@ -21,8 +21,6 @@ def _get_pool():
                 database=config.MYSQL_DATABASE,
                 user=config.MYSQL_USER,
                 password=config.MYSQL_PASSWORD,
-                # Autocommit keeps reads from holding a stale snapshot. Writes that must be atomic
-                # call start_transaction() explicitly.
                 autocommit=True,
                 time_zone="+00:00",
             )

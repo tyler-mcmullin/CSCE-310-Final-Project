@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
-/** POST /login: checks credentials, starts a session and returns a token. */
+// POST /login: checks username and password then starts a session and returns a token
 final class LoginHandler extends ApiHandler {
     record Request(String username, String password) {
     }

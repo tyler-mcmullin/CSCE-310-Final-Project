@@ -2,7 +2,7 @@ package com.bookstore.client;
 
 import java.util.List;
 
-/** Data shapes returned by the services. Field names match the JSON keys. */
+// Data shapes returned by the services where field names match the JSON keys
 public final class Models {
     private Models() {
     }
@@ -37,7 +37,7 @@ public final class Models {
     public record OrderListResponse(int count, List<Order> orders) {
     }
 
-    /** One line of a new order. Prices are never sent: the server uses the book's real price. */
+    // One line of a new order
     public record OrderRequestItem(String bookId, int quantity) {
     }
 

@@ -4,7 +4,7 @@ import com.sun.net.httpserver.HttpExchange;
 
 import java.sql.SQLException;
 
-/** Resolves the caller from the bearer token and the sessions table. */
+// Checks caller's token against sessions table
 final class Auth {
     record Caller(User user, String jti) {
     }

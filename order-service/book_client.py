@@ -31,7 +31,7 @@ def _error_message(resp, fallback):
 
 
 def reserve(items):
-    """Takes stock for all items or none. Returns the books with their authoritative title, author and price."""
+    """Takes stock for all itms and returns the books with title, author and price."""
     resp = _post("/internal/stock/reserve", items)
     if resp.status_code == 200:
         return resp.json()["items"]
@@ -42,7 +42,7 @@ def reserve(items):
 
 
 def release(items):
-    """Puts reserved stock back. Best effort: this runs while another error is already being handled."""
+    """Puts reserved stock back"""
     try:
         resp = _post("/internal/stock/release", [{"bookId": i["bookId"], "quantity": i["quantity"]} for i in items])
         if resp.status_code != 200:

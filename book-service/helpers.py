@@ -15,7 +15,7 @@ def json_body():
 
 
 def parse_id(value):
-    """Converts a string to an ObjectId. ObjectId(None) would make a new id, so type is checked first."""
+    """Converts a string to an ObjectId."""
     if not isinstance(value, str):
         raise ApiError(404, "Book not found")
     try:

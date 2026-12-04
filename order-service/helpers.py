@@ -18,7 +18,7 @@ def is_int(value):
 
 
 def parse_order_items(data):
-    """Validates the items of a new order and returns them as [{'bookId', 'quantity'}]. Prices are never taken from the client."""
+    """Validates the items of a new order and returns them as [{'bookId', 'quantity'}]. Also validates prices from the request body."""
     items = data.get("items")
     if not isinstance(items, list) or not items or len(items) > MAX_ITEMS:
         raise ApiError(400, f"items must be a list of 1 to {MAX_ITEMS} entries")
