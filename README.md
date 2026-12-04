@@ -232,7 +232,6 @@ clients/               JavaFX desktop apps (Maven multi-module)
   customer-app/        Customer desktop app
   manager-app/         Manager desktop app
 scripts/               start-all.sh and stop-all.sh
-postman/               Postman collection with the security checks
 bills/                 Generated HTML bills (gitignored)
 logs/                  Service logs from start-all.sh (gitignored)
 ```
