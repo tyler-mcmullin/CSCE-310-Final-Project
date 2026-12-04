@@ -22,3 +22,4 @@ __pycache__/
 # Secrets and generated files
 .env
 bills/
+logs/

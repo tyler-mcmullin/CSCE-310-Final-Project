@@ -12,6 +12,7 @@
     <modules>
         <module>client-common</module>
         <module>customer-app</module>
+        <module>manager-app</module>
     </modules>
 
     <properties>

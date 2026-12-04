@@ -36,6 +36,15 @@
 .primary:disabled { -fx-opacity: 0.5; }
 
 .panel { -fx-padding: 14; -fx-spacing: 10; }
+
+.stat-card {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #d5d9e0;
+    -fx-border-radius: 8;
+    -fx-padding: 12 18;
+}
+.stat-value { -fx-font-size: 24px; -fx-font-weight: bold; }
 .status-pending { -fx-text-fill: #b26a00; -fx-font-weight: bold; }
 .status-paid    { -fx-text-fill: #1b5e20; -fx-font-weight: bold; }
 .table-view .placeholder .label { -fx-text-fill: #6b7280; }

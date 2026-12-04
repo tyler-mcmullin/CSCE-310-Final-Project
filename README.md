@@ -56,6 +56,17 @@ python db/mongo/seed_books.py
 
 Re-running the script drops and reloads the `books` and `reviews` collections.
 
+## Starting everything at once
+
+After the one-time setup above and creating the `.venv` in `book-service` and `order-service` (see their sections below), this starts the databases and all three services in the background (macOS and Linux):
+
+```
+scripts/start-all.sh
+scripts/stop-all.sh
+```
+
+Logs go to `logs/<service>.log`. `stop-all.sh` stops the services but leaves the databases running. On Windows, follow the per-service steps below, each in its own terminal.
+
 ## Running the user service
 
 The databases must be running first. From the `user-service` folder:
@@ -169,6 +180,25 @@ Log in with a customer account, or choose "Create an account" on the login scree
 
 If the session ends (for example the token expires), the app returns to the login screen.
 
+## Running the manager app
+
+Same setup as the customer app: the databases and all three services must be running. From the `clients` folder:
+
+```
+mvn -q install
+mvn -q -f manager-app/pom.xml javafx:run
+```
+
+Log in with the manager account from `.env` (`MANAGER_USERNAME` and `MANAGER_PASSWORD`). Customer accounts are refused.
+
+| Tab | What you can do |
+|---|---|
+| Orders | See every customer order. Filter by payment status and date range. Select an order to see its items, mark it Paid or Pending, or open its bill. |
+| Books | Search the catalog. Select a book to edit its title, author, price and copies in stock, or add a new book. |
+| Reports | Order count and sales for a period (all time, today, last 7 or 30 days, this month, or custom dates), split into paid and awaiting payment, plus the best-selling books as a table and chart. |
+
+Dates are UTC days and both ends are inclusive. Each tab reloads when you open it, so new customer orders show up.
+
 ## Common tasks
 
 | Task | Command |
@@ -200,7 +230,10 @@ order-service/         Flask: orders, bills, status updates, reports
 clients/               JavaFX desktop apps (Maven multi-module)
   client-common/       API client, models, shared styling
   customer-app/        Customer desktop app
+  manager-app/         Manager desktop app
+scripts/               start-all.sh and stop-all.sh
+postman/               Postman collection with the security checks
+docs/DEMO.md           Demo script
 bills/                 Generated HTML bills (gitignored)
+logs/                  Service logs from start-all.sh (gitignored)
 ```
-
-The manager app and the email feature will be added in later phases.

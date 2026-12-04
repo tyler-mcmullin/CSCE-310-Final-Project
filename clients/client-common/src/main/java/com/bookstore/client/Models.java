@@ -40,4 +40,13 @@ public final class Models {
     /** One line of a new order. Prices are never sent: the server uses the book's real price. */
     public record OrderRequestItem(String bookId, int quantity) {
     }
+
+    public record SalesSummary(int orderCount, double totalRevenue, double paidRevenue, double pendingRevenue) {
+    }
+
+    public record BestSeller(String bookId, String title, String author, int copiesSold, double revenue) {
+    }
+
+    public record BestSellersResponse(int count, List<BestSeller> books) {
+    }
 }

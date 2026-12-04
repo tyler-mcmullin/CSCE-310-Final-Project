@@ -12,6 +12,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
@@ -108,6 +109,59 @@ public final class ApiClient {
     /** The bill as a printable HTML page. */
     public CompletableFuture<String> getBill(int orderId) {
         return request("GET", urls.order(), "/orders/" + orderId + "/bill", null, true, true);
+    }
+
+    // ---- manager functions ----
+
+    public CompletableFuture<Models.Book> addBook(String title, String author, double price, int stock) {
+        Map<String, Object> body = Map.of("title", title, "author", author, "price", price, "stock", stock);
+        return request("POST", urls.book(), "/books", body, true, true)
+                .thenApply(json -> gson.fromJson(json, Models.Book.class));
+    }
+
+    public CompletableFuture<Models.Book> updateBook(String bookId, String title, String author, double price,
+                                                     int stock) {
+        Map<String, Object> body = Map.of("title", title, "author", author, "price", price, "stock", stock);
+        return request("PUT", urls.book(), "/books/" + bookId, body, true, true)
+                .thenApply(json -> gson.fromJson(json, Models.Book.class));
+    }
+
+    /** All orders, newest first. Dates are inclusive UTC days. Any filter may be null. */
+    public CompletableFuture<List<Models.Order>> managerOrders(LocalDate from, LocalDate to, String status) {
+        return request("GET", urls.order(), "/manager/orders?limit=500" + filters(from, to, status), null, true, true)
+                .thenApply(json -> gson.fromJson(json, Models.OrderListResponse.class).orders());
+    }
+
+    /** Status is "Pending" or "Paid". */
+    public CompletableFuture<Models.Order> updateOrderStatus(int orderId, String status) {
+        return request("PUT", urls.order(), "/manager/orders/" + orderId + "/status", Map.of("status", status),
+                true, true).thenApply(json -> gson.fromJson(json, Models.Order.class));
+    }
+
+    public CompletableFuture<Models.SalesSummary> salesSummary(LocalDate from, LocalDate to, String status) {
+        return request("GET", urls.order(), "/manager/reports/summary?x=1" + filters(from, to, status), null,
+                true, true).thenApply(json -> gson.fromJson(json, Models.SalesSummary.class));
+    }
+
+    public CompletableFuture<List<Models.BestSeller>> bestSellers(LocalDate from, LocalDate to, String status,
+                                                                  int limit) {
+        String path = "/manager/reports/best-sellers?limit=" + limit + filters(from, to, status);
+        return request("GET", urls.order(), path, null, true, true)
+                .thenApply(json -> gson.fromJson(json, Models.BestSellersResponse.class).books());
+    }
+
+    private static String filters(LocalDate from, LocalDate to, String status) {
+        StringBuilder sb = new StringBuilder();
+        if (from != null) {
+            sb.append("&from=").append(from);
+        }
+        if (to != null) {
+            sb.append("&to=").append(to);
+        }
+        if (status != null) {
+            sb.append("&status=").append(URLEncoder.encode(status, StandardCharsets.UTF_8));
+        }
+        return sb.toString();
     }
 
     // ---- plumbing ----
