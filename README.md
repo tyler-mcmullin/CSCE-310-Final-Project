@@ -147,6 +147,28 @@ All endpoints need `Authorization: Bearer <token>`.
 | `GET /manager/reports/summary` | manager | Order count and total, paid and pending revenue. Same filters as the order list. |
 | `GET /manager/reports/best-sellers` | manager | Books ranked by copies sold, with revenue. Same filters, plus `limit` (default 10). |
 
+## Running the customer app
+
+The databases and all three services must be running first. From the `clients` folder:
+
+```
+mvn -q install
+mvn -q -f customer-app/pom.xml javafx:run
+```
+
+The first command builds the shared `client-common` library and installs it locally, so run it again after changing anything in `client-common`. The service addresses come from `.env`.
+
+Log in with a customer account, or choose "Create an account" on the login screen. Managers can't use this app: it refuses manager accounts.
+
+| Tab | What you can do |
+|---|---|
+| Catalog | Search by title or author, select one or more books, add them to the cart, read reviews and rate a book. |
+| Cart | Change quantities (limited to what is in stock), then place the order. |
+| My orders | Order history with the items of each order. "Open bill" shows the printable bill in your browser. |
+| Profile | Account details and a summary of your orders. |
+
+If the session ends (for example the token expires), the app returns to the login screen.
+
 ## Common tasks
 
 | Task | Command |
@@ -175,7 +197,10 @@ db/mongo/              Book seed script
 user-service/          Java HttpServer: register, login, logout, validate
 book-service/          Flask: search, manage books, reviews, stock
 order-service/         Flask: orders, bills, status updates, reports
+clients/               JavaFX desktop apps (Maven multi-module)
+  client-common/       API client, models, shared styling
+  customer-app/        Customer desktop app
 bills/                 Generated HTML bills (gitignored)
 ```
 
-The email feature and the desktop clients will be added in later phases.
+The manager app and the email feature will be added in later phases.
