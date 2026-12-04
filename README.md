@@ -80,6 +80,73 @@ Send the token as `Authorization: Bearer <token>`. Tokens last `JWT_EXPIRY_MINUT
 
 Rules: usernames are 3-50 characters (letters, digits, `_`, `.`, `-`), passwords are at least 8 characters, and emails must be well formed.
 
+## Running the book service
+
+The databases and the user service must be running first, because the book service checks every token with the user service. From the `book-service` folder:
+
+```
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python app.py
+```
+
+It listens on `http://127.0.0.1:5001`. `INTERNAL_API_KEY` in `.env` must be set (16+ characters).
+
+### Endpoints
+
+All endpoints need `Authorization: Bearer <token>` unless noted.
+
+| Endpoint | Role | Description |
+|---|---|---|
+| `GET /books?q=<keyword>&limit=<n>` | any | Case-insensitive substring match on title and author. An empty `q` lists all books. `limit` defaults to 50 (max 100). |
+| `GET /books/<id>` | any | One book plus its reviews. |
+| `POST /books` | manager | Add a book. Body: `title`, `author`, `price`, `stock`. |
+| `PUT /books/<id>` | manager | Update any of `title`, `author`, `price`, `stock`. |
+| `POST /books/<id>/reviews` | customer | Body: `rating` (1-5), optional `comment`. One review per customer per book. |
+| `POST /internal/stock/reserve` | order service | Header `X-Internal-Key`, not a user token. Body: `{"items": [{"bookId": "...", "quantity": 1}]}`. Takes stock for all items or none, and returns each book's title, author and price. |
+| `POST /internal/stock/release` | order service | Same header and body. Puts reserved stock back. |
+
+Tokens are checked against the user service on every request, so logging out takes effect immediately.
+
+## Running the order service
+
+The databases, user service and book service must be running first. From the `order-service` folder:
+
+```
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python app.py
+```
+
+It listens on `http://127.0.0.1:5002`.
+
+### Placing an order
+
+`POST /orders` with `{"items": [{"bookId": "...", "quantity": 2}]}`. The service:
+
+1. Asks the book service to take the stock. Prices always come from the book service, never from the client.
+2. Saves the order and its items in one transaction. If that fails, the stock is put back.
+3. Saves the bill as `bills/order_<id>.html` (the folder is set by `BILLS_DIR` in `.env`).
+
+If any book is out of stock, nothing is taken and no order is created.
+
+### Endpoints
+
+All endpoints need `Authorization: Bearer <token>`.
+
+| Endpoint | Role | Description |
+|---|---|---|
+| `POST /orders` | customer | Place an order. Returns the order with its items and total. |
+| `GET /orders` | customer | The caller's own order history, newest first. |
+| `GET /orders/<id>` | owner or manager | One order. Other customers get 404. |
+| `GET /orders/<id>/bill` | owner or manager | The bill as a printable HTML page. |
+| `GET /manager/orders` | manager | All orders, newest first. Filters: `from`, `to` (inclusive dates, `YYYY-MM-DD`, UTC), `status`, `limit`. |
+| `PUT /manager/orders/<id>/status` | manager | Body: `{"status": "Paid"}` or `"Pending"`. Also rewrites the saved bill. |
+| `GET /manager/reports/summary` | manager | Order count and total, paid and pending revenue. Same filters as the order list. |
+| `GET /manager/reports/best-sellers` | manager | Books ranked by copies sold, with revenue. Same filters, plus `limit` (default 10). |
+
 ## Common tasks
 
 | Task | Command |
@@ -106,6 +173,9 @@ docker-compose.yml     MySQL and MongoDB containers
 db/mysql/schema.sql    Tables: users, sessions, orders, order_items
 db/mongo/              Book seed script
 user-service/          Java HttpServer: register, login, logout, validate
+book-service/          Flask: search, manage books, reviews, stock
+order-service/         Flask: orders, bills, status updates, reports
+bills/                 Generated HTML bills (gitignored)
 ```
 
-The book service, order service and clients will be added in later phases.
+The email feature and the desktop clients will be added in later phases.
